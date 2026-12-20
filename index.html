@@ -215,6 +215,7 @@ p{margin:0}
 .main{aspect-ratio:16/9}
 .thumbs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:8px}
 .thumbs .m{aspect-ratio:16/9;border-radius:8px}
+.thumbs.five{grid-template-columns:repeat(5,minmax(0,1fr))}
 .more{position:absolute;inset:0;display:grid;place-items:center;background:rgba(9,11,16,.62);font:800 1.7rem/1 var(--display);color:var(--milk)}
 .chip,.count{position:absolute;display:inline-flex;align-items:center;gap:7px;border-radius:999px;background:rgba(9,11,16,.74);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);color:#fff}
 .chip{left:12px;top:12px;padding:5px 11px 4px;font:400 1.1rem/1 var(--osd);letter-spacing:.08em;text-transform:uppercase}
@@ -222,6 +223,8 @@ p{margin:0}
 .chip.br{left:auto;top:auto;right:12px;bottom:12px}
 .play{position:absolute;left:50%;top:50%;width:34px;height:34px;margin:-17px 0 0 -17px;display:grid;place-items:center;border-radius:50%;background:rgba(9,11,16,.74);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);color:#fff}
 .play .i{width:13px;height:13px;margin-left:2px}
+.main .play{width:62px;height:62px;margin:-31px 0 0 -31px}
+.main .play .i{width:23px;height:23px;margin-left:3px}
 .count{right:12px;bottom:12px;padding:6px 11px;font-size:.82rem;font-weight:600}
 .count .i{width:14px;height:14px}
 
@@ -339,6 +342,7 @@ p{margin:0}
   .ra-logo{left:50%;top:auto;bottom:7%;width:30%;transform:translateX(-50%)}
   .brand-head img{width:60px;height:60px;border-radius:13px}
   .thumbs{gap:6px}
+  .thumbs.five{grid-template-columns:repeat(3,minmax(0,1fr))}
   .play{width:26px;height:26px;margin:-13px 0 0 -13px}
   .play .i{width:10px;height:10px;margin-left:1px}
   .path{grid-template-columns:1fr;gap:14px}
@@ -480,11 +484,13 @@ p{margin:0}
       <p class="pitch">Co-op cozy horror for 1 to 4 players. Farm by day, defend your cabin by night.</p>
     </div>
     <div class="g-media">
-      <a class="m main" href="img/hh-gameplay.mp4" data-g="hh" data-kind="video" data-poster="img/hh-gameplay.webp" data-cap="Hollow Hearth gameplay: chop wood, craft a lantern at the workbench, place it with a build preview, and get inside before night falls">
-        <video class="clip" muted loop playsinline preload="none" poster="img/hh-gameplay.webp" width="1280" height="700" aria-label="Hollow Hearth gameplay clip: gathering, crafting, and building before night"><source src="img/hh-gameplay.webm" type="video/webm"><source src="img/hh-gameplay.mp4" type="video/mp4"></video>
-        <span class="chip"><i></i>Rec · Gameplay loop</span>
+      <a class="m main" href="img/hh-pitch.mp4" data-g="hh" data-kind="video" data-sound data-poster="img/hh-pitch.webp" data-cap="Hollow Hearth pitch video: the whole game, from farming and building by day to holding the cabin at night">
+        <img src="img/hh-pitch.webp" alt="Hollow Hearth pitch video: the cabin and the farm with villagers at first light" width="1280" height="720" loading="lazy" decoding="async">
+        <span class="play" aria-hidden="true"><svg class="i"><use href="#i-play"/></svg></span>
+        <span class="chip"><i></i>Pitch video · 1:04</span>
       </a>
-      <div class="thumbs">
+      <div class="thumbs five">
+        <a class="m" href="img/hh-gameplay.mp4" data-g="hh" data-kind="video" data-poster="img/hh-gameplay.webp" data-cap="Hollow Hearth gameplay: chop wood, craft a lantern at the workbench, place it with a build preview, and get inside before night falls"><img src="img/hh-gameplay-sm.webp" alt="Video: Hollow Hearth gameplay loop of gathering, crafting, and building before night" width="640" height="350" loading="lazy" decoding="async"><span class="play" aria-hidden="true"><svg class="i"><use href="#i-play"/></svg></span></a>
         <a class="m" href="img/hh-movement.mp4" data-g="hh" data-kind="video" data-poster="img/hh-movement.webp" data-cap="Hollow Hearth: player movement and animation around the cabin at dusk (third-person camera)"><img src="img/hh-movement-sm.webp" alt="Video: Hollow Hearth player movement around the cabin" width="640" height="350" loading="lazy" decoding="async"><span class="play" aria-hidden="true"><svg class="i"><use href="#i-play"/></svg></span></a>
         <a class="m" href="img/hh-npc.mp4" data-g="hh" data-kind="video" data-poster="img/hh-npc.webp" data-cap="Hollow Hearth NPC system: Jasper the Medic asks for work, gets hired, and joins the farm (third-person camera)"><img src="img/hh-npc-sm.webp" alt="Video: Hollow Hearth NPC Jasper the Medic joining the farm" width="640" height="350" loading="lazy" decoding="async"><span class="play" aria-hidden="true"><svg class="i"><use href="#i-play"/></svg></span></a>
         <a class="m" href="img/hh-customize.mp4" data-g="hh" data-kind="video" data-poster="img/hh-customize.webp" data-cap="Hollow Hearth character customization: outfit slots, colours, and fur, pattern, ear, and eye options"><img src="img/hh-customize-sm.webp" alt="Video: Hollow Hearth character customization screen" width="640" height="350" loading="lazy" decoding="async"><span class="play" aria-hidden="true"><svg class="i"><use href="#i-play"/></svg></span></a>
@@ -743,7 +749,9 @@ p{margin:0}
         el.appendChild(s);
       });
       el.poster=a.getAttribute('data-poster')||'';
-      el.controls=el.loop=el.muted=el.playsInline=true;
+      var sound=a.hasAttribute('data-sound');
+      el.controls=el.playsInline=true;
+      el.loop=el.muted=!sound;
       el.autoplay=!reduce;
     }else{
       el=document.createElement('img');
